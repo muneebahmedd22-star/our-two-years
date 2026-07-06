@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abeeha OS v2.0</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas for Heart & Sparkle Particle System -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- PRELOADER / SYSTEM LOCK SCREEN -->
+    <div id="preloader" class="preloader-overlay">
+        <div class="lock-container">
+            <div class="lock-heart-wrapper">
+                <i class="fa-solid fa-lock lock-icon" id="lock-icon-status"></i>
+                <div class="glowing-ring"></div>
+            </div>
+            <h1 class="lock-title">SYSTEM SECURED</h1>
+            <p class="lock-subtitle">Accessing Muneeb & Abeeha's private universe in...</p>
+            
+            <!-- Dynamic Luxury Countdown Timer -->
+            <div class="luxury-countdown" id="countdown-timer">
+                <div class="time-block">
+                    <span class="time-num" id="cd-hours">00</span>
+                    <span class="time-label">hours</span>
+                </div>
+                <div class="time-divider">:</div>
+                <div class="time-block">
+                    <span class="time-num" id="cd-mins">00</span>
+                    <span class="time-label">mins</span>
+                </div>
+                <div class="time-divider">:</div>
+                <div class="time-block">
+                    <span class="time-num" id="cd-secs">00</span>
+                    <span class="time-label">secs</span>
+                </div>
+            </div>
+
+            <!-- Interactive Secret Bypass -->
+            <div class="bypass-section">
+                <p class="bypass-text" id="bypass-msg">Want to bypass lock? Enter secret date code (DDMM):</p>
+                <div class="passcode-input-wrapper">
+                    <input type="password" id="secret-passcode" maxlength="4" placeholder="••••" autocomplete="off">
+                    <button class="bypass-btn" onclick="verifyPasscode()">Unlock</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hacking / Panic Overlay -->
+    <div id="panic-overlay" class="panic-overlay">
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">HEART_MELT_PROTOCOL.EXE</span>
+            </div>
+            <div class="terminal-body" id="terminal-text"></div>
+        </div>
+    </div>
+
+    <!-- Ambient Glowing Background Orbs -->
+    <div class="glow-container">
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+    </div>
+
+    <!-- Top Menu Bar -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <span class="logo"><i class="fa-solid fa-heart pulse-icon"></i> Abeeha OS v2.0</span>
+            <span class="menu-item desktop-only">File</span>
+            <span class="menu-item desktop-only">Edit</span>
+            <span class="menu-item desktop-only">Special Moments</span>
+        </div>
+        <div class="top-bar-center" id="live-clock">
+            Mon 9:46 PM
+        </div>
+        <div class="top-bar-right">
+            <i class="fa-solid fa-wifi status-icon"></i>
+            <span class="battery-status"><i class="fa-solid fa-battery-full status-icon"></i> 100% ⚡</span>
+            <i class="fa-solid fa-heart status-icon heart-status" id="heart-btn"></i>
+        </div>
+    </header>
+
+    <!-- Desktop Workspace -->
+    <main class="desktop" id="desktop">
+
+        <!-- Grid of Icons -->
+        <div class="icon-grid">
+            <div class="desktop-icon" onclick="openWindow('window-gallery')">
+                <div class="icon-wrapper img-icon">
+                    <i class="fa-solid fa-images"></i>
+                </div>
+                <span class="icon-label">Memory Vault</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('window-timer')">
+                <div class="icon-wrapper timer-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <span class="icon-label">Stats & Time</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('window-coupons')">
+                <div class="icon-wrapper coupon-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <span class="icon-label">Coupons.exe</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('window-mood')">
+                <div class="icon-wrapper mood-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <span class="icon-label">Mood Control</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('window-brain')">
+                <div class="icon-wrapper brain-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="icon-label">Muneeb's Brain</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('window-letter')">
+                <div class="icon-wrapper letter-icon">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <span class="icon-label">open_me.txt</span>
+            </div>
+
+            <div class="desktop-icon panic-shortcut" onclick="triggerPanic()">
+                <div class="icon-wrapper panic-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <span class="icon-label">panic_btn.exe</span>
+            </div>
+        </div>
+
+        <!-- Sticky Notes -->
+        <div class="sticky-note note1 draggable-window" id="note-1">
+            <div class="sticky-header"><i class="fa-solid fa-thumbtack"></i></div>
+            <div class="sticky-content">
+                still can't believe it's been 2 years. feels like yesterday we started talking. happy anniversary abeeha ❤️
+            </div>
+        </div>
+
+        <!-- Draggable Polaroid Memories scattered on the Desktop -->
+        <div class="polaroid-card draggable-window us1-pos" id="pol-1">
+            <div class="polaroid-pin">📌</div>
+            <img src="assets/us1.jpg" alt="Us at Mosque" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800'">
+            <div class="polaroid-caption">look at us acting all formal and decent here haha</div>
+        </div>
+
+        <div class="polaroid-card draggable-window us2-pos" id="pol-2">
+            <div class="polaroid-pin">📌</div>
+            <img src="assets/us2.jpg" alt="Our Collage" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'">
+            <div class="polaroid-caption">literally two goofy kids in love</div>
+        </div>
+
+        <div class="polaroid-card draggable-window us3-pos" id="pol-3">
+            <div class="polaroid-pin">📌</div>
+            <img src="assets/us3.jpg" alt="Heart Eye" onerror="this.src='https://images.unsplash.com/photo-1494972308805-463bc619b34e?w=800'">
+            <div class="polaroid-caption">eyeing our future like...</div>
+        </div>
+
+        <!-- ================= WINDOWS ================= -->
+
+        <!-- Window: Stats & Time Capsule Live Counter -->
+        <div class="window glass-window draggable-window" id="window-timer" style="width: 480px; height: 420px; top: 12%; left: 32%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-timer')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Relationship Dashboard</span>
+            </div>
+            <div class="window-body timer-body">
+                <p class="timer-description">Time spent together:</p>
+                <div class="ticking-timer" id="ticking-counter">
+                    00y 00d 00h 00m 00s
+                </div>
+                <div class="millisecond-ticker" id="ms-ticker">
+                    .000 ms
+                </div>
+                
+                <!-- Step 3: Custom Funny Love Statistics -->
+                <div class="relationship-stats-container">
+                    <div class="stat-row">
+                        <i class="fa-solid fa-phone stat-icon-l"></i>
+                        <span class="stat-text"><strong>3000+ Hours</strong> of phone calls & voice notes</span>
+                    </div>
+                    <div class="stat-row">
+                        <i class="fa-solid fa-drumstick-bite stat-icon-l"></i>
+                        <span class="stat-text"><strong>142</strong> Biryani & food arguments</span>
+                    </div>
+                    <div class="stat-row">
+                        <i class="fa-solid fa-clock-rotate-left stat-icon-l"></i>
+                        <span class="stat-text"><strong>45 Days</strong> Muneeb spent waiting for you to get ready 💅</span>
+                    </div>
+                    <div class="stat-row">
+                        <i class="fa-solid fa-heart-pulse stat-icon-l"></i>
+                        <span class="stat-text"><strong id="live-heartbeats">75,686,400</strong> heartbeats shared & counting</span>
+                    </div>
+                </div>
+                
+                <p class="timer-footer">All metrics recorded since July 7, 2024 ✨</p>
+            </div>
+        </div>
+
+        <!-- Window: Coupon Book -->
+        <div class="window glass-window draggable-window" id="window-coupons" style="width: 520px; height: 450px; top: 8%; left: 22%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-coupons')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Love Coupons</span>
+            </div>
+            <div class="window-body coupons-body">
+                <p class="coupons-header-text">Redeem these virtual vouchers for real-life favors! 🎫</p>
+                
+                <div class="coupons-grid">
+                    <!-- Coupon 1 -->
+                    <div class="coupon-card" id="coupon-1">
+                        <div class="coupon-banner">FREE MEAL</div>
+                        <div class="coupon-details">
+                            <h3>Dinner of Choice 🍕</h3>
+                            <p>No arguments allowed on where to order from.</p>
+                            <button class="coupon-redeem-btn" onclick="redeemCoupon('coupon-1', 'Dinner of Choice 🍕')">Redeem</button>
+                        </div>
+                    </div>
+                    <!-- Coupon 2 -->
+                    <div class="coupon-card" id="coupon-2">
+                        <div class="coupon-banner">SORRY CARD</div>
+                        <div class="coupon-details">
+                            <h3>Instant Pardon 🥺</h3>
+                            <p>Win any silly argument automatically.</p>
+                            <button class="coupon-redeem-btn" onclick="redeemCoupon('coupon-2', 'Instant Pardon 🥺')">Redeem</button>
+                        </div>
+                    </div>
+                    <!-- Coupon 3 -->
+                    <div class="coupon-card" id="coupon-3">
+                        <div class="coupon-banner">LATE NIGHT</div>
+                        <div class="coupon-details">
+                            <h3>Ice Cream Drive 🍦</h3>
+                            <p>Muneeb drives you for ice cream at any hour.</p>
+                            <button class="coupon-redeem-btn" onclick="redeemCoupon('coupon-3', 'Ice Cream Drive 🍦')">Redeem</button>
+                        </div>
+                    </div>
+                    <!-- Coupon 4 -->
+                    <div class="coupon-card" id="coupon-4">
+                        <div class="coupon-banner">QUEEN CARD</div>
+                        <div class="coupon-details">
+                            <h3>Yes Man for 24h 👑</h3>
+                            <p>Muneeb does whatever Abeeha says for a whole day.</p>
+                            <button class="coupon-redeem-btn" onclick="redeemCoupon('coupon-4', 'Yes Man for 24h 👑')">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Gallery -->
+        <div class="window glass-window draggable-window" id="window-gallery" style="width: 550px; height: 420px; top: 12%; left: 25%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-gallery')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Memory Slider</span>
+            </div>
+            <div class="window-body gallery-body">
+                <div class="gallery-slider">
+                    <div class="gallery-slide active">
+                        <img src="assets/us4.jpg" alt="Skyscraper selfie" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800'">
+                        <div class="slide-caption">even with the mask, i can see you smiling at me</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="assets/us5.jpg" alt="Glitch Selfie" onerror="this.src='https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=800'">
+                        <div class="slide-caption">my absolute favorite collage. so many moods of us.</div>
+                    </div>
+                </div>
+                <div class="gallery-controls">
+                    <button class="gallery-btn prev-btn" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="gallery-counter">1 / 2</span>
+                    <button class="gallery-btn next-btn" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Mood Controller -->
+        <div class="window glass-window draggable-window" id="window-mood" style="width: 350px; height: 260px; top: 25%; left: 15%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-mood')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Abeeha's Mood Meter</span>
+            </div>
+            <div class="window-body mood-body">
+                <p class="mood-text">Current State: <span id="current-mood-text" class="mood-highlight">Normal 😐</span></p>
+                <input type="range" min="1" max="4" value="2" class="mood-slider" id="mood-slider">
+                <div class="mood-labels">
+                    <span>Angry 😡</span>
+                    <span>Normal 😐</span>
+                    <span>Hangry 🍔</span>
+                    <span>Cute 🥰</span>
+                </div>
+                <div class="mood-output-box" id="mood-output-box">
+                    System is balanced. All protocols normal.
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Muneeb's Brain -->
+        <div class="window glass-window draggable-window" id="window-brain" style="width: 320px; height: 200px; top: 40%; left: 35%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-brain')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Muneeb's Brain</span>
+            </div>
+            <div class="window-body centered-body">
+                <i class="fa-solid fa-triangle-exclamation warning-icon"></i>
+                <h3 class="alert-title">Critical System Alert</h3>
+                <p class="alert-desc">Error: Brain cells not found. System memory is 99.9% occupied by thoughts of Abeeha.</p>
+                <button class="alert-ok-btn" onclick="closeWindow('window-brain')">Accept Reality</button>
+            </div>
+        </div>
+
+        <!-- Window: Letter -->
+        <div class="window glass-window draggable-window" id="window-letter" style="width: 500px; height: 420px; top: 10%; left: 45%; display: none;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-letter')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">open_me.txt</span>
+            </div>
+            <div class="window-body letter-body">
+                <div class="parchment-letter">
+                    <h2 class="letter-heading">To Abeeha,</h2>
+                    <p class="letter-text" id="typewriter-text"></p>
+                    <p class="letter-signature">- Yours, Muneeb</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Music Widget -->
+        <div class="window glass-window music-widget draggable-window" id="window-music" style="width: 300px; height: 130px; bottom: 100px; right: 20px;">
+            <div class="window-header">
+                <div class="window-controls">
+                    <span class="dot close-dot" onclick="closeWindow('window-music')"></span>
+                    <span class="dot min-dot"></span>
+                    <span class="dot max-dot"></span>
+                </div>
+                <span class="window-title">Music Player</span>
+            </div>
+            <div class="window-body music-body">
+                <div class="music-info">
+                    <i class="fa-solid fa-music music-disc-icon"></i>
+                    <div class="track-details">
+                        <span class="track-name">Clair de Lune (Piano Solo)</span>
+                        <span class="artist-name">Claude Debussy</span>
+                    </div>
+                </div>
+                <div class="music-controls">
+                    <button class="music-btn" id="play-pause-btn" onclick="togglePlay()"><i class="fa-solid fa-play"></i></button>
+                    <div class="music-progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Dock -->
+    <footer class="dock-container">
+        <div class="dock">
+            <div class="dock-item" onclick="openWindow('window-gallery')" title="Memory Gallery">
+                <i class="fa-solid fa-images"></i>
+            </div>
+            <div class="dock-item" onclick="openWindow('window-timer')" title="Stats & Time">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="dock-item" onclick="openWindow('window-coupons')" title="Love Coupons">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <div class="dock-item" onclick="openWindow('window-mood')" title="Mood Control">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+            <div class="dock-item" onclick="openWindow('window-brain')" title="Muneeb's Brain">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="dock-item" onclick="openWindow('window-letter')" title="Love Letter">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="dock-item" onclick="toggleMusicWidget()" title="Music Player">
+                <i class="fa-solid fa-music"></i>
+            </div>
+            <div class="dock-item dock-special" onclick="triggerPanic()" title="Panic Hack!">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element (Ambient Piano theme) -->
+    <audio id="bg-audio" loop>
+        <source src="https://archive.org/download/ClaudeDebussy-ClairDeLuneFromTwilight/Claude%20Debussy%20-%20Clair%20De%20Lune.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
